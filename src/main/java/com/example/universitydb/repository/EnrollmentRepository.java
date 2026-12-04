@@ -1,5 +1,6 @@
 package com.example.universitydb.repository;
 
+import com.example.universitydb.dto.CourseEnrollmentCount;
 import com.example.universitydb.model.Enrollment;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,13 +17,4 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
     @Query("SELECT e.course.code AS courseCode, e.course.title AS title, COUNT(e) AS enrolledCount "
             + "FROM Enrollment e GROUP BY e.course.code, e.course.title ORDER BY e.course.code")
     List<CourseEnrollmentCount> countEnrollmentsPerCourse();
-
-    interface CourseEnrollmentCount {
-
-        String getCourseCode();
-
-        String getTitle();
-
-        Long getEnrolledCount();
-    }
 }
